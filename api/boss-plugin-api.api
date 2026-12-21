@@ -7692,6 +7692,7 @@ public final class ai/rever/boss/plugin/browser/BrowserConfig {
 	public final fun copy (Ljava/lang/String;ZZZLjava/lang/String;[BLjava/lang/String;)Lai/rever/boss/plugin/browser/BrowserConfig;
 	public static synthetic fun copy$default (Lai/rever/boss/plugin/browser/BrowserConfig;Ljava/lang/String;ZZZLjava/lang/String;[BLjava/lang/String;ILjava/lang/Object;)Lai/rever/boss/plugin/browser/BrowserConfig;
 	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAllowTabAudioCapture ()Z
 	public final fun getAuth ()Lai/rever/boss/plugin/browser/BrowserAuthSpec;
 	public final fun getEnableDevTools ()Z
 	public final fun getEnableDownloads ()Z
@@ -7703,6 +7704,7 @@ public final class ai/rever/boss/plugin/browser/BrowserConfig {
 	public final fun getUrl ()Ljava/lang/String;
 	public final fun getUserAgent ()Ljava/lang/String;
 	public fun hashCode ()I
+	public final fun setAllowTabAudioCapture (Z)V
 	public final fun setAuth (Lai/rever/boss/plugin/browser/BrowserAuthSpec;)V
 	public final fun setEphemeralProfile (Z)V
 	public final fun setProfileName (Ljava/lang/String;)V
@@ -7884,16 +7886,20 @@ public abstract interface class ai/rever/boss/plugin/browser/BrowserService {
 	public fun deleteProfile (Ljava/lang/String;)Z
 	public abstract fun disposeBrowser (Lai/rever/boss/plugin/browser/BrowserHandle;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun getActiveBrowserCount ()I
+	public fun getSupportsTabAudioCapture ()Z
 	public abstract fun isAvailable ()Z
 	public fun listProfiles ()Ljava/util/List;
 	public fun seedProfile (Ljava/lang/String;Lai/rever/boss/plugin/browser/BrowserAuthSpec;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun startTabAudioCapture (Lai/rever/boss/plugin/browser/BrowserHandle;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun stashPopupPost (Ljava/lang/String;[BLjava/lang/String;)V
 }
 
 public final class ai/rever/boss/plugin/browser/BrowserService$DefaultImpls {
 	public static fun deleteProfile (Lai/rever/boss/plugin/browser/BrowserService;Ljava/lang/String;)Z
+	public static fun getSupportsTabAudioCapture (Lai/rever/boss/plugin/browser/BrowserService;)Z
 	public static fun listProfiles (Lai/rever/boss/plugin/browser/BrowserService;)Ljava/util/List;
 	public static fun seedProfile (Lai/rever/boss/plugin/browser/BrowserService;Ljava/lang/String;Lai/rever/boss/plugin/browser/BrowserAuthSpec;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static fun startTabAudioCapture (Lai/rever/boss/plugin/browser/BrowserService;Lai/rever/boss/plugin/browser/BrowserHandle;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public static fun stashPopupPost (Lai/rever/boss/plugin/browser/BrowserService;Ljava/lang/String;[BLjava/lang/String;)V
 }
 
@@ -7982,6 +7988,38 @@ public final class ai/rever/boss/plugin/browser/PopupNavigation {
 	public final fun getPostData ()[B
 	public final fun getUrl ()Ljava/lang/String;
 	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class ai/rever/boss/plugin/browser/TabAudioBlock {
+	public static final field $stable I
+	public fun <init> (I[B)V
+	public final fun getPcm ()[B
+	public final fun getSecond ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class ai/rever/boss/plugin/browser/TabAudioCapture {
+	public abstract fun close ()V
+	public abstract fun isActive ()Z
+	public abstract fun read (IZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun read$default (Lai/rever/boss/plugin/browser/TabAudioCapture;IZLkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+}
+
+public final class ai/rever/boss/plugin/browser/TabAudioCapture$DefaultImpls {
+	public static synthetic fun read$default (Lai/rever/boss/plugin/browser/TabAudioCapture;IZLkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+}
+
+public final class ai/rever/boss/plugin/browser/TabAudioCaptureKt {
+	public static final field TAB_AUDIO_SAMPLE_RATE I
+}
+
+public final class ai/rever/boss/plugin/browser/TabAudioChunk {
+	public static final field $stable I
+	public fun <init> (JILjava/util/List;)V
+	public final fun getBlocks ()Ljava/util/List;
+	public final fun getStartedAtEpochMs ()J
+	public final fun getTracks ()I
 	public fun toString ()Ljava/lang/String;
 }
 
